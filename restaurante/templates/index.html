@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Pedidos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Cardápio</h1>
+
+    <!-- PRATOS PRINCIPAIS -->
+    <h2>Pratos Principais</h2>
+    <form action="/pedido" method="post">
+        <input type="hidden" name="categoria" value="pratos_principais">
+
+        <label>
+            <input type="radio" name="item_id" value="1" required> Hamburger - R$55
+        </label><br>
+
+        <label>
+            <input type="radio" name="item_id" value="2"> Pizza - R$40
+        </label><br>
+
+        Quantidade:
+        <input type="number" name="quantidade" min="1" required>
+
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <!-- ENTRADAS -->
+    <h2>Entradas</h2>
+    <form action="/pedido" method="post">
+        <input type="hidden" name="categoria" value="entradas">
+
+        <label>
+            <input type="radio" name="item_id" value="1" required> Fritas - R$20
+        </label><br>
+
+        <label>
+            <input type="radio" name="item_id" value="2"> Cebola - R$25
+        </label><br>
+
+        Quantidade:
+        <input type="number" name="quantidade" min="1" required>
+
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <!-- SOBREMESAS -->
+    <h2>Sobremesas</h2>
+    <form action="/pedido" method="post">
+        <input type="hidden" name="categoria" value="sobremesas">
+
+        <label>
+            <input type="radio" name="item_id" value="1" required> Sorvete - R$18
+        </label><br>
+
+        <label>
+            <input type="radio" name="item_id" value="2"> Bolo - R$15
+        </label><br>
+
+        Quantidade:
+        <input type="number" name="quantidade" min="1" required>
+
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <!-- BEBIDAS -->
+    <h2>Bebidas</h2>
+    <form action="/pedido" method="post">
+        <input type="hidden" name="categoria" value="bebidas">
+
+        <label>
+            <input type="radio" name="item_id" value="1" required> Refrigerante - R$9
+        </label><br>
+
+        <label>
+            <input type="radio" name="item_id" value="2"> Suco - R$6
+        </label><br>
+
+        Quantidade:
+        <input type="number" name="quantidade" min="1" required>
+
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <hr>
+
+    <!-- AÇÕES -->
+    <h2>Ações</h2>
+
+    <form action="/pagar" method="get">
+        <button type="submit">💰 Pagar</button>
+    </form>
+
+    <form action="/limpar" method="get">
+        <button type="submit">🗑 Limpar Pedido</button>
+    </form>
+
+</div>
+
+</body>
+</html>
